@@ -161,13 +161,39 @@ sudo journalctl -u local-ai-api -f
 
 ## Screenshots
 
-Add the five required screenshots to this repository (e.g., under a `screenshots/` folder) and update the placeholders below once captured:
+### Ollama service and model availability
 
-1. **Screenshot 1 — Ollama service active & model available:** *(placeholder — add screenshot)*
-2. **Screenshot 2 — `local-ai-api` systemd service status (`active (running)`):** *(placeholder — add screenshot)*
-3. **Screenshot 3 — FastAPI `/docs` (Swagger UI) or `GET /health` response:** *(placeholder — add screenshot)*
-4. **Screenshot 4 — Notes CRUD endpoints test (`POST`/`GET`/`PUT`/`DELETE /notes`):** *(placeholder — add screenshot)*
-5. **Screenshot 5 — Local AI endpoints test (`POST /ai/ask` and `GET /ai/history`):** *(placeholder — add screenshot)*
+Shows `ollama list` with `llama3.2:1b` available and a direct `curl` test against `http://127.0.0.1:11434/api/generate`.
+
+![Ollama model list and generate test](screenshots/01-ollama-model.png)
+
+### systemd service status and automatic restart
+
+Shows `systemctl status local-ai-api` reporting `enabled` and `active (running)` after an automatic restart (PID `3666`).
+
+![systemd service status and restart](screenshots/04-systemd-restart.png)
+
+### FastAPI Swagger documentation
+
+Shows the Swagger UI (`/docs`) listing all 8 endpoints for `Local AI-Powered CRUD API`.
+
+![FastAPI Swagger documentation](screenshots/ss2.png)
+
+### Notes CRUD endpoint testing
+
+Shows `journalctl -u local-ai-api` log entries including `POST /notes` (`201 Created` and `422 Unprocessable Content`), as well as the `SIGKILL` exit and automatic systemd restart back to PID `3666`.
+
+![Notes CRUD and restart journal logs](screenshots/05-journal-logs.png)
+
+*(Note: this log screenshot only shows server-side `POST /notes` status codes rather than full `GET`/`PUT`/`DELETE /notes` response bodies.)*
+
+### Local AI question and history testing
+
+Shows `POST /ai/ask` returning HTTP `200` with the generated answer from `llama3.2:1b` and `GET /ai/history` returning the persisted entry.
+
+![POST /ai/ask response in Swagger UI](screenshots/03-ai-history.png)
+
+![GET /ai/history response in Swagger UI](screenshots/03-ai-hhistory.png)
 
 ## Challenge Faced & Solution
 
