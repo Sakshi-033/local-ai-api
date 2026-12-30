@@ -1,5 +1,7 @@
 # Local AI-Powered CRUD API
 
+**Author:** Sakshi Tiwari
+
 A REST API built with **FastAPI**, **SQLite**, **SQLAlchemy**, and a locally hosted **Ollama** (`llama3.2:1b`) model, designed to run as a **systemd** service on **WSL Ubuntu**. It provides CRUD endpoints for managing notes alongside local AI question-answering with persisted chat history — with no external AI APIs or API keys required.
 
 ## Technology Stack
@@ -163,6 +165,8 @@ sudo journalctl -u local-ai-api -f
 
 ### Ollama service and model availability
 
+I chose `llama3.2:1b` because its approximately 1.3 GB size makes it lightweight enough to run locally on my laptop while still providing useful AI-generated responses.
+
 Shows `ollama list` with `llama3.2:1b` available and a direct `curl` test against `http://127.0.0.1:11434/api/generate`.
 
 ![Ollama model list and generate test](screenshots/01-ollama-model.png)
@@ -181,11 +185,11 @@ Shows the Swagger UI (`/docs`) listing all 8 endpoints for `Local AI-Powered CRU
 
 ### Notes CRUD endpoint testing
 
-Shows `journalctl -u local-ai-api` log entries including `POST /notes` (`201 Created` and `422 Unprocessable Content`), as well as the `SIGKILL` exit and automatic systemd restart back to PID `3666`.
+Verified via the `journalctl -u local-ai-api` server logs below, which show multiple successful `POST /notes` requests returning `201 Created` (as well as a `422 Unprocessable Content` validation response), followed by the `SIGKILL` exit and automatic systemd restart back to PID `3666`:
 
-![Notes CRUD and restart journal logs](screenshots/05-journal-logs.png)
+![Successful POST /notes 201 Created entries in journalctl logs](screenshots/05-journal-logs.png)
 
-*(Note: this log screenshot only shows server-side `POST /notes` status codes rather than full `GET`/`PUT`/`DELETE /notes` response bodies.)*
+*(Direct link: [screenshots/05-journal-logs.png](screenshots/05-journal-logs.png). Note: this screenshot captures server-side log entries rather than full JSON response bodies for `GET`/`PUT`/`DELETE /notes`.)*
 
 ### Local AI question and history testing
 
