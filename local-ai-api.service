@@ -1,0 +1,16 @@
+[Unit]
+Description=Local AI-Powered CRUD API (FastAPI + SQLite + Ollama)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=sakshi
+WorkingDirectory=/home/sakshi/local-ai-api
+Environment="PATH=/home/sakshi/local-ai-api/venv/bin:/usr/local/bin:/usr/bin:/bin"
+ExecStart=/home/sakshi/local-ai-api/venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
